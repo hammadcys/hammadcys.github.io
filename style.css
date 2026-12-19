@@ -508,3 +508,8 @@ body {
   .nav-wrap { padding: 0 24px; }
   .exp-numbers { gap: 24px; }
 }
+
+/* open-source card link */
+.proj-link { display: inline-block; align-self: flex-start; margin-top: 14px; font-family: 'Space Mono', monospace; font-size: 0.8rem; color: inherit; opacity: 0.75; text-decoration: none; border-bottom: 1px solid currentColor; }
+.proj-link:hover { opacity: 1; }
+.proj-card-desc code { font-family: 'Space Mono', monospace; font-size: 0.85em; }

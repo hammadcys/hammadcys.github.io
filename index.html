@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hammad — Backend Dev & AI Builder</title>
+  <title>Hammad — AI Engineer · LLM Agents & Backend</title>
   <meta name="description"
-    content="Hammad Ur Rehman. Backend dev. Building APIs and AI systems that actually work. Based in Pakistan." />
+    content="Hammad Ur Rehman. AI engineer building LLM agents, RAG pipelines and the Python backends behind them. Based in Pakistan, open to remote roles." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -52,7 +52,7 @@
     <div class="hero-inner">
       <div class="hero-label">
         <span class="dot"></span>
-        open to work — backend / AI roles
+        open to remote AI / backend roles
       </div>
       <h1 class="hero-h1">
         I build<br />
@@ -71,7 +71,7 @@
           <img src="Img.png" alt="Hammad Ur Rehman" class="avatar" onerror="this.style.display='none'" />
           <div>
             <p class="hero-name">Hammad Ur Rehman</p>
-            <p class="hero-loc">📍 Wah Cantt, Pakistan · CS @ Bahria University</p>
+            <p class="hero-loc">📍 Wah Cantt, Pakistan · BS CS, Bahria University '26</p>
           </div>
         </div>
         <a href="Hammad Resume.pdf" download class="dl-btn" id="dl-cv">
@@ -92,6 +92,13 @@
     <div class="ticker-track">
       <span>Agentic AI</span><span>·</span>
       <span>RAG Pipelines</span><span>·</span>
+      <span>Structured Outputs</span><span>·</span>
+      <span>Qdrant</span><span>·</span>
+      <span>Redis</span><span>·</span>
+      <span>MongoDB</span><span>·</span>
+      <span>ChromaDB</span><span>·</span>
+      <span>pytest</span><span>·</span>
+      <span>Docker</span><span>·</span>
       <span>LangChain</span><span>·</span>
       <span>FastAPI</span><span>·</span>
       <span>NestJS</span><span>·</span>
@@ -110,6 +117,13 @@
       <!-- repeat -->
       <span>Agentic AI</span><span>·</span>
       <span>RAG Pipelines</span><span>·</span>
+      <span>Structured Outputs</span><span>·</span>
+      <span>Qdrant</span><span>·</span>
+      <span>Redis</span><span>·</span>
+      <span>MongoDB</span><span>·</span>
+      <span>ChromaDB</span><span>·</span>
+      <span>pytest</span><span>·</span>
+      <span>Docker</span><span>·</span>
       <span>LangChain</span><span>·</span>
       <span>FastAPI</span><span>·</span>
       <span>NestJS</span><span>·</span>
@@ -142,12 +156,14 @@
           <h2 class="proj-title">VisiHealth AI</h2>
           <p class="proj-type">Medical Visual Question Answering System · Final Year Project</p>
           <p class="proj-desc">
-            Built a full MedVQA system using a <strong>Dual-Encoder + Multi-token Cross-Attention</strong> architecture
-            with BioLinkBERT, trained on the SLAKE dataset. Also engineered the backend APIs for model inference, ROI
-            localization, and data processing. This one won first place at the CS department showcase.
+            Built a medical visual question-answering system that fuses <strong>ResNet-50</strong> image features and
+            <strong>BioLinkBERT</strong> text features through custom multi-token cross-attention, trained on the SLAKE
+            dataset and reaching <strong>74.36% accuracy</strong>. Added ROI grounding and knowledge-graph triplets for
+            contextual medical reasoning, served through backend inference APIs. It won first place at the CS
+            department showcase.
           </p>
           <div class="proj-tech">
-            <span>Python</span><span>FastAPI</span><span>BioLinkBERT</span><span>SLAKE</span><span>MedVQA</span>
+            <span>PyTorch</span><span>ResNet-50</span><span>BioLinkBERT</span><span>SLAKE</span><span>FastAPI</span>
           </div>
         </div>
         <div class="proj-featured-right">
@@ -177,10 +193,10 @@
             <span class="proj-num-sm">02</span>
           </div>
           <h3 class="proj-card-title">AccessHire</h3>
-          <p class="proj-card-sub">AI-powered job portal for visually impaired users</p>
-          <p class="proj-card-desc">Built the entire backend — REST APIs, JWT auth, user &amp; job management, and a content-based recommender system. Integrated AI speech-to-text &amp; text-to-speech via a FastAPI microservice for a fully accessible experience.</p>
+          <p class="proj-card-sub">Voice-first AI recruitment platform for visually impaired users</p>
+          <p class="proj-card-desc">A job portal you can use entirely by voice. NestJS and FastAPI services with Firebase Authentication and Supabase, a job recommender, and speech-to-text and text-to-speech (Whisper, ElevenLabs) so every step works without a screen.</p>
           <div class="proj-tech-sm">
-            <span>NestJS</span><span>FastAPI</span><span>MongoDB</span><span>JWT</span><span>Speech AI</span><span>Recommender</span>
+            <span>NestJS</span><span>FastAPI</span><span>Supabase</span><span>Firebase Auth</span><span>Whisper</span><span>ElevenLabs</span>
           </div>
         </article>
 
@@ -216,11 +232,25 @@
             <span class="proj-num-sm">05</span>
           </div>
           <h3 class="proj-card-title">Narrative Mutation Tracker</h3>
-          <p class="proj-card-sub">RAG-powered misinformation pipeline</p>
-          <p class="proj-card-desc">Traces how viral news claims mutate across media sources — origin detection, narrative drift scoring, and source credibility analysis. Built on a full RAG pipeline with semantic search and LLM-powered reasoning.</p>
+          <p class="proj-card-sub">Multi-agent RAG system for tracking misinformation</p>
+          <p class="proj-card-desc">A 5-agent pipeline that follows how a news claim changes across sources: GDELT for collection, Llama 3.3-70B via Groq for analysis and ChromaDB for retrieval. Origin detection, narrative drift scoring and source credibility, exposed through FastAPI endpoints.</p>
           <div class="proj-tech-sm">
-            <span>RAG</span><span>LangChain</span><span>FAISS</span><span>Python</span><span>FastAPI</span>
+            <span>Multi-Agent</span><span>RAG</span><span>Groq</span><span>Llama 3.3</span><span>ChromaDB</span><span>FastAPI</span>
           </div>
+        </article>
+
+        <!-- OPEN SOURCE: agent-ops-mini -->
+        <article class="proj-card proj-card--ai" id="proj-agentops">
+          <div class="proj-card-head">
+            <span class="proj-num-sm">06</span>
+          </div>
+          <h3 class="proj-card-title">agent-ops-mini</h3>
+          <p class="proj-card-sub">Open source · 3 merged PRs to an LLM observability CLI</p>
+          <p class="proj-card-desc">Fixed a crash where one corrupt line broke every command and a silent data-loss bug on append (#34), added cross-platform file locking so concurrent agents can log safely (#36), and built the <code>doctor</code> command that checks the store for broken records, with exit codes for CI (#37).</p>
+          <div class="proj-tech-sm">
+            <span>Python</span><span>pytest</span><span>fcntl / msvcrt</span><span>CLI</span>
+          </div>
+          <a href="https://github.com/Xylos-Labs/agent-ops-mini" target="_blank" rel="noopener" class="proj-link">github.com/Xylos-Labs/agent-ops-mini ↗</a>
         </article>
 
       </div>
@@ -234,21 +264,21 @@
 
       <div class="exp-grid">
         <div class="exp-left">
-          <h2 class="exp-h2">Two internships.<br />One award.</h2>
+          <h2 class="exp-h2">Three roles.<br />One award.</h2>
           <p class="exp-bio">
-            I'm a CS graduate from Bahria University (3.05 GPA). I've shipped production APIs at a startup, built agentic AI pipelines, prototyped RAG systems, and my FYP beat every other CS project at the 2026 open house.
+            I'm a CS graduate from Bahria University (2026). Right now I'm building LLM agents for a B2B sales-outreach SaaS platform at TradeMonday. Before that I spent a year at Agentic Soft shipping production APIs and RAG pipelines, and my FYP beat every other CS project at the 2026 open house.
           </p>
           <p class="exp-bio">
-            I specialise in backend systems and <strong>agentic AI</strong> — building LLM-powered pipelines with real retrieval (RAG), not just prompt wrappers. Clean endpoints, solid architecture, zero hallucinations.
+            I specialise in backend systems and <strong>agentic AI</strong> — building LLM-powered pipelines with real retrieval (RAG), not just prompt wrappers. Clean endpoints, validated AI output, and a safe fallback when the model fails.
           </p>
           <div class="exp-numbers">
             <div class="exp-num-item">
-              <span class="exp-big">2</span>
-              <span class="exp-small">internships</span>
+              <span class="exp-big">3</span>
+              <span class="exp-small">roles</span>
             </div>
             <div class="exp-num-item">
-              <span class="exp-big">4+</span>
-              <span class="exp-small">shipped projects</span>
+              <span class="exp-big">3</span>
+              <span class="exp-small">merged OSS PRs</span>
             </div>
             <div class="exp-num-item">
               <span class="exp-big">#1</span>
@@ -262,17 +292,34 @@
         </div>
 
         <div class="exp-right">
+          <div class="exp-item" id="exp-trademonday">
+            <div class="exp-item-meta">
+              <span class="exp-company">TradeMonday</span>
+              <span class="exp-date">Nov 2026 – Present</span>
+            </div>
+            <div class="exp-role">Junior AI and Integration Engineer · Remote</div>
+            <ul class="exp-bullets">
+              <li>Building a <strong>Recommender Agent</strong> for a B2B sales-outreach SaaS platform: a structured-output LLM call per contact reads purchase history and picks the best-fitting products, with a reason</li>
+              <li>Added guardrails: product IDs validated against the real pool, picks kept across follow-ups, and a deterministic fallback when the model fails</li>
+              <li>Working on per-contact <strong>goal tracking</strong> with Google Sheets sync, so messaging stops once a contact's goal is met</li>
+              <li>Ship via reviewed pull requests in a large async FastAPI codebase with pytest</li>
+            </ul>
+            <div class="exp-stack">Python · FastAPI · MongoDB · Qdrant · Redis · LLM Agents · pytest</div>
+          </div>
+
+          <div class="exp-divider"></div>
+
           <div class="exp-item" id="exp-agentic">
             <div class="exp-item-meta">
               <span class="exp-company">Agentic Soft</span>
-              <span class="exp-date">Jun – Aug 2025</span>
+              <span class="exp-date">May 2025 – Jun 2026</span>
             </div>
-            <div class="exp-role">Backend Developer Intern · AI Systems</div>
+            <div class="exp-role">Junior AI Engineer · Remote</div>
             <ul class="exp-bullets">
               <li>Built &amp; maintained production REST APIs with FastAPI and NestJS</li>
               <li>Developed <strong>agentic AI workflows</strong> and integrated LLM-powered features into backend services</li>
-              <li>Prototyped a <strong>RAG pipeline</strong> using vector embeddings and semantic retrieval for internal tooling</li>
-              <li>Implemented JWT-based auth flows and participated in architecture reviews</li>
+              <li>Built a <strong>RAG pipeline</strong> using vector embeddings and semantic retrieval for internal tooling</li>
+              <li>Integrated third-party APIs and services into backend workflows for AI-powered applications</li>
             </ul>
             <div class="exp-stack">FastAPI · NestJS · LangChain · RAG · LLMs · JWT · REST</div>
           </div>
@@ -282,7 +329,7 @@
           <div class="exp-item" id="exp-softbox">
             <div class="exp-item-meta">
               <span class="exp-company">SoftBox Technologies</span>
-              <span class="exp-date">Sep – Oct 2025</span>
+              <span class="exp-date">Jan – Feb 2025</span>
             </div>
             <div class="exp-role">Data Analyst Intern</div>
             <ul class="exp-bullets">
@@ -304,8 +351,8 @@
       <div class="contact-left">
         <div class="section-eyebrow">contact</div>
         <h2 class="contact-h2">Let's build<br />something.</h2>
-        <p class="contact-sub">I'm looking for backend / ML engineering roles. If you're building something cool and
-          need someone who writes actual production code — let's talk.</p>
+        <p class="contact-sub">I'm looking for remote AI / backend engineering roles and happy to work US or EU hours. If you're building
+          something with LLMs and need someone who writes actual production code, let's talk.</p>
         <div class="contact-links">
           <a href="mailto:hammad.cys@gmail.com" class="contact-link" id="contact-email">
             <span class="cl-label">email</span>
