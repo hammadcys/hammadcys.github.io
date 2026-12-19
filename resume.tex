@@ -1,123 +1,127 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 
-\usepackage[a4paper,margin=0.6in]{geometry}
+\usepackage[a4paper,top=0.4in,bottom=0.35in,left=0.55in,right=0.55in]{geometry}
+\usepackage[T1]{fontenc}
 \usepackage{enumitem}
-\usepackage[colorlinks=true, urlcolor=blue, linkcolor=blue]{hyperref}
 \usepackage{titlesec}
-\usepackage{array}
-\usepackage{fontawesome5}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
+\raggedright
 
+% Section heading: large bold title with a rule under it
 \titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
-\titlespacing{\section}{0pt}{6pt}{3pt}
+\titlespacing*{\section}{0pt}{5pt}{3pt}
+
+% Bullet lists use an en dash, tight spacing
+\setlist[itemize]{label=--, leftmargin=1.6em, itemsep=0pt, topsep=2pt, parsep=0pt}
+
+% \role{Company}{Location}{Title}{Dates}
+\newcommand{\role}[4]{%
+  \textbf{#1} \hfill #2\\
+  \textit{#3} \hfill \textit{#4}\par\vspace{1pt}}
+
+% \project{Name and tagline}{Tech stack}{Right-hand note}
+\newcommand{\project}[3]{%
+  \textbf{#1} $|$ \textit{#2} \hfill {\small #3}\par}
 
 \begin{document}
 
+%==================== HEADER ====================
 \begin{center}
-{\LARGE\bfseries HAMMAD UR REHMAN}\\[5pt]
-\faMapMarker*\ Wah Cantt, Punjab \quad|\quad
-\faPhone\ +92 347 6002036 \quad|\quad
-\href{mailto:hammad.rehman2004@gmail.com}{\faEnvelope\ hammad.rehman2004@gmail.com} \\[3pt]
-\href{https://linkedin.com/in/hammad2004}{\faLinkedin\ linkedin.com/in/hammad2004} \quad|\quad
-\href{https://github.com/hammadcys}{\faGithub\ github.com/hammadcys} \quad|\quad
-\href{https://hammadcys.github.io}{\faGlobe\ hammadcys.github.io}
+  {\fontsize{22}{26}\selectfont\bfseries Hammad Ur Rehman}\\[3pt]
+  Wah Cantt, Punjab $|$ +92 328 0808776 $|$
+  \href{mailto:hammad.cys@gmail.com}{hammad.cys@gmail.com} $|$
+  \href{https://linkedin.com/in/hammadcys}{linkedin.com/in/hammadcys} $|$
+  \href{https://github.com/hammadcys}{github.com/hammadcys}
 \end{center}
 
-\vspace{0.1cm}
-
-%==================== OBJECTIVE ====================
-
-\section*{Opening}
-
-Backend engineer with a focus on \textbf{agentic AI} and production systems. I've built REST APIs and \textbf{RAG pipelines} across two internships and several shipped projects, including a Medical VQA system that won first place at my university's FYP showcase.
-
-%==================== SKILLS ====================
-
-\section*{Skills}
-
-\begin{tabular}{>{\bfseries}p{2.8cm}p{11cm}}
-Languages:   & C, C++, Python, JavaScript \\
-Backend:     & NestJS, FastAPI, REST APIs, Authentication \\
-AI / LLM:    & Agentic AI, RAG Pipelines, LangChain, Vector Databases (FAISS), Prompt Engineering \\
-Tools:       & MySQL, Apache, Git \\
-Data:        & Pandas, NumPy, Matplotlib, Power BI, Excel \\
-\end{tabular}
-
-%==================== EDUCATION ====================
-
-\section*{Education}
-
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr}
-\textbf{Bachelor of Science in Computer Science} & \textit{Sept 2022 -- June 2026}
-\end{tabular*}
-Bahria University E-8, Islamabad \quad CGPA: 3.05/4.00
+%==================== SUMMARY ====================
+\section*{Summary}
+AI engineer building LLM agents, RAG pipelines and the Python backends that run them in production, currently on the
+AI agent layer of a B2B sales-outreach SaaS platform. Open to remote roles across US and EU time zones.
 
 %==================== EXPERIENCE ====================
-
 \section*{Experience}
 
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr}
-\textbf{Backend Developer Intern} & \textit{June 2025 -- Aug 2025}
-\end{tabular*}
-Agentic Soft
-\vspace{-0.15cm}
-\begin{itemize}[leftmargin=1.5em,itemsep=0pt,topsep=1pt]
-\item Built and maintained production REST APIs using FastAPI and NestJS
-\item Developed \textbf{agentic AI workflows} and integrated LLM-powered features into backend services
-\item Prototyped a \textbf{RAG pipeline} using vector embeddings and semantic retrieval for internal tooling
+\role{TradeMonday}{Remote}{Junior AI and Integration Engineer}{Nov. 2026 -- Present}
+\begin{itemize}
+  \item Building a Recommender Agent for a B2B sales-outreach SaaS platform: a structured-output LLM call per contact
+        reads purchase history and picks the best-fitting products from a campaign's pool, with a reason.
+  \item Added guardrails: product IDs are validated against the real pool, picks persist across follow-ups, and any
+        failure (timeout, rate limit, invalid output) falls back to deterministic selection so messages still send.
+  \item Working on per-contact goal tracking with Google Sheets sync, so messaging stops once a contact's goal is met.
+  \item Ship via reviewed pull requests in a large async FastAPI codebase with pytest; found and reported a
+        page-crashing production bug in my first week.
+\end{itemize}
+\vspace{2pt}
+
+\role{Agentic Soft}{Remote}{Junior AI Engineer}{May 2025 -- Jun. 2026}
+\begin{itemize}
+  \item Built and maintained production REST APIs and backend services in FastAPI and NestJS, covering business
+        logic, request validation and database operations.
+  \item Developed agentic AI workflows and integrated LLM-powered features into backend services.
+  \item Built a RAG pipeline using vector embeddings and semantic retrieval for internal tooling.
+  \item Integrated third-party APIs and services into backend workflows for AI-powered applications.
+\end{itemize}
+\vspace{2pt}
+
+\role{SoftBox Technologies}{Pakistan}{Data Analyst Intern}{Jan. 2025 -- Feb. 2025}
+\begin{itemize}
+  \item Cleaned and analysed structured datasets with Python, Pandas, NumPy and Matplotlib.
+  \item Built Power BI and Excel dashboards and presented data-driven insights to non-technical teams.
 \end{itemize}
 
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr}
-\textbf{Data Analyst Intern} & \textit{Sept 2025 -- Oct 2025}
-\end{tabular*}
-SoftBox Technologies
-\vspace{-0.15cm}
-\begin{itemize}[leftmargin=1.5em,itemsep=0pt,topsep=1pt]
-\item Performed exploratory data analysis using Pandas, NumPy, and Matplotlib on structured datasets
-\item Created Power BI and Excel dashboards, presenting data-driven insights to non-technical teams
+%==================== OPEN SOURCE ====================
+\section*{Open Source}
+
+\project{\href{https://github.com/Xylos-Labs/agent-ops-mini}{agent-ops-mini} -- LLM Observability CLI}{Python, pytest}{3 merged PRs (\#34, \#36, \#37)}
+\begin{itemize}
+  \item Fixed a crash where one corrupt line in the JSONL store broke every command, plus a silent data-loss bug on
+        append, and added the store's first tests.
+  \item Added cross-platform file locking (fcntl / msvcrt, standard library only) so concurrent agents can log safely.
+  \item Built the \texttt{doctor} command, which checks the store for bad JSON, missing fields, unknown record kinds and
+        timezone-less timestamps, with exit codes for CI and cron.
 \end{itemize}
 
 %==================== PROJECTS ====================
-
 \section*{Projects}
 
-\textbf{\href{https://github.com/hammadcys/VisiHealth-FYP}{VisiHealth AI} -- Medical Visual Question Answering System (FYP)} \hfill \textit{\small 1st Place, FYP Open House 2026}
-\vspace{-0.15cm}
-\begin{itemize}[leftmargin=1.5em,itemsep=0pt,topsep=1pt]
-\item Built a MedVQA system using Dual-Encoder + Multi-token Cross-Attention with BioLinkBERT on the SLAKE dataset
-\item Engineered backend APIs for model inference, ROI localisation, and data processing pipelines
+\project{VisiHealth AI -- Medical VQA (FYP)}{PyTorch, ResNet-50, BioLinkBERT}{1st Place, FYP Open House 2026}
+\begin{itemize}
+  \item Built a medical visual question-answering system fusing ResNet-50 image and BioLinkBERT text features
+        through custom multi-token cross-attention on the SLAKE dataset, reaching 74.36\% accuracy.
+  \item Added ROI grounding and knowledge-graph triplets for contextual medical reasoning, served through backend
+        inference APIs.
+\end{itemize}
+\vspace{2pt}
+
+\project{Narrative Mutation Tracker -- Multi-Agent RAG System}{FastAPI, Groq, ChromaDB}{}
+\begin{itemize}
+  \item Built a 5-agent RAG pipeline that tracks how news claims change across sources, using GDELT for collection,
+        Llama 3.3-70B via Groq for analysis and ChromaDB for retrieval.
+  \item Exposed origin detection, narrative drift scoring and source credibility analysis through FastAPI endpoints.
+\end{itemize}
+\vspace{2pt}
+
+\project{AccessHire -- Voice-First AI Recruitment Platform}{NestJS, FastAPI, Supabase}{}
+\begin{itemize}
+  \item Built a voice-first job portal for visually impaired users with NestJS and FastAPI services, Firebase
+        Authentication and Supabase.
+  \item Integrated speech-to-text and text-to-speech (Whisper, ElevenLabs) for fully voice-driven interaction.
 \end{itemize}
 
-\textbf{\href{https://hammadcys.github.io/\#proj-accesshire}{AccessHire} -- AI-Powered Job Portal for Visually Impaired}
-\vspace{-0.15cm}
-\begin{itemize}[leftmargin=1.5em,itemsep=0pt,topsep=1pt]
-\item Engineered a NestJS and MongoDB backend with REST APIs, JWT authentication, and a job recommender system
-\item Integrated AI-powered speech-to-text \& text-to-speech via a FastAPI microservice for fully accessible UX
-\end{itemize}
+%==================== EDUCATION ====================
+\section*{Education}
+\textbf{BS Computer Science}, Bahria University, Islamabad \hfill \textit{Sept. 2022 -- Jun. 2026}
 
-\textbf{\href{https://hammadcys.github.io/\#proj-velocitymd}{VelocityMD} -- Doctor Scheduling System}
-\vspace{-0.15cm}
-\begin{itemize}[leftmargin=1.5em,itemsep=0pt,topsep=1pt]
-\item Designed RESTful APIs and scheduling logic for appointments and conflict detection (FastAPI)
-\end{itemize}
-
-
-\textbf{\href{https://github.com/hammadcys/narrative-mutation-tracker}{Narrative Mutation Tracker} -- RAG-Powered Misinformation Pipeline}
-\vspace{-0.15cm}
-\begin{itemize}[leftmargin=1.5em,itemsep=0pt,topsep=1pt]
-\item Built a RAG pipeline to trace viral news claims across media using semantic search and LLM reasoning (Python, LangChain, FAISS, FastAPI)
-\item Engineered origin detection, narrative drift scoring, and source credibility analysis
-\end{itemize}
-
-%==================== ACHIEVEMENTS ====================
-
-\section*{Honors \& Achievements}
-
-\begin{itemize}[leftmargin=1.5em,itemsep=0pt,topsep=1pt]
-\item \textbf{1st Position (CS Dept)} -- FYP Open House 2026 | Bahria School of Engineering \& Applied Sciences
-\item \textbf{Certifications} -- Foundations in Generative AI, Machine Learning Explainability,  Introduction to Model Context Protocol, Model Context Protocol: Advanced Topics
-\end{itemize}
+%==================== SKILLS ====================
+\section*{Technical Skills}
+\textbf{Languages \& Backend}: Python, TypeScript, JavaScript, C++, FastAPI, NestJS, Node.js, REST APIs, Webhooks\\
+\textbf{AI \& ML}: LLM Integration, Agentic AI, Multi-Agent Systems, RAG, Structured Outputs, PyTorch, Scikit-learn\\
+\textbf{Data \& Tools}: MongoDB, PostgreSQL, Supabase, ChromaDB, Qdrant, Redis, Docker, Git, pytest, Power BI\\
+\textbf{Certifications}: Generative AI Foundations, ML Explainability, Model Context Protocol (Intro \& Advanced)
 
 \end{document}
