@@ -1,7 +1,16 @@
 \documentclass[10pt,a4paper]{article}
 
 \usepackage[a4paper,top=0.4in,bottom=0.35in,left=0.55in,right=0.55in]{geometry}
-\usepackage[T1]{fontenc}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  % Map ligatures (fi, fl) to real letters so ATS software can read every word
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\else
+  \usepackage{fontspec}
+\fi
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage[hidelinks]{hyperref}
@@ -48,23 +57,24 @@ AI agent layer of a B2B sales-outreach SaaS platform. Open to remote roles acros
 
 \role{TradeMonday}{Remote}{Junior AI and Integration Engineer}{Nov. 2026 -- Present}
 \begin{itemize}
-  \item Building a Recommender Agent for a B2B sales-outreach SaaS platform: a structured-output LLM call per contact
+  \item Built a Recommender Agent for a B2B sales-outreach SaaS platform: a structured-output Gemini call per contact
         reads purchase history and picks the best-fitting products from a campaign's pool, with a reason.
   \item Added guardrails: product IDs are validated against the real pool, picks persist across follow-ups, and any
         failure (timeout, rate limit, invalid output) falls back to deterministic selection so messages still send.
-  \item Working on per-contact goal tracking with Google Sheets sync, so messaging stops once a contact's goal is met.
-  \item Ship via reviewed pull requests in a large async FastAPI codebase with pytest; found and reported a
-        page-crashing production bug in my first week.
+  \item Built per-contact goals (spend, payment, trial) from FastAPI routes to React screens: sends check the goal
+        first, a met goal ends the conversation, and a payment draft missing the amount owed is held (1 in 12 in tests).
+  \item Shipped 13 reviewed PRs in 3 weeks across an async FastAPI/MongoDB backend and a React app in 7 languages,
+        with 100\% test coverage on new modules; caught my own staging bugs before release.
 \end{itemize}
 \vspace{2pt}
 
 \role{Agentic Soft}{Remote}{Junior AI Engineer}{May 2025 -- Jun. 2026}
 \begin{itemize}
-  \item Built and maintained production REST APIs and backend services in FastAPI and NestJS, covering business
-        logic, request validation and database operations.
-  \item Developed agentic AI workflows and integrated LLM-powered features into backend services.
-  \item Built a RAG pipeline using vector embeddings and semantic retrieval for internal tooling.
-  \item Integrated third-party APIs and services into backend workflows for AI-powered applications.
+  \item Built AccessHire, a voice-first job portal for visually impaired users (FastAPI, NestJS, Next.js, Firebase Auth,
+        Supabase storage), with Whisper speech-to-text, ElevenLabs text-to-speech and a recommendation engine.
+  \item Built and maintained production REST APIs in FastAPI and NestJS, and helped design API authentication.
+  \item Developed agentic AI workflows and LLM-powered features, and prototyped a RAG pipeline with vector
+        embeddings and semantic retrieval for internal tooling.
 \end{itemize}
 \vspace{2pt}
 
@@ -93,8 +103,7 @@ AI agent layer of a B2B sales-outreach SaaS platform. Open to remote roles acros
 \begin{itemize}
   \item Built a medical visual question-answering system fusing ResNet-50 image and BioLinkBERT text features
         through custom multi-token cross-attention on the SLAKE dataset, reaching 74.36\% accuracy.
-  \item Added ROI grounding and knowledge-graph triplets for contextual medical reasoning, served through backend
-        inference APIs.
+  \item Added ROI grounding and knowledge-graph triplets for medical reasoning, served through inference APIs.
 \end{itemize}
 \vspace{2pt}
 
@@ -104,14 +113,6 @@ AI agent layer of a B2B sales-outreach SaaS platform. Open to remote roles acros
         Llama 3.3-70B via Groq for analysis and ChromaDB for retrieval.
   \item Exposed origin detection, narrative drift scoring and source credibility analysis through FastAPI endpoints.
 \end{itemize}
-\vspace{2pt}
-
-\project{AccessHire -- Voice-First AI Recruitment Platform}{NestJS, FastAPI, Supabase}{}
-\begin{itemize}
-  \item Built a voice-first job portal for visually impaired users with NestJS and FastAPI services, Firebase
-        Authentication and Supabase.
-  \item Integrated speech-to-text and text-to-speech (Whisper, ElevenLabs) for fully voice-driven interaction.
-\end{itemize}
 
 %==================== EDUCATION ====================
 \section*{Education}
@@ -119,8 +120,8 @@ AI agent layer of a B2B sales-outreach SaaS platform. Open to remote roles acros
 
 %==================== SKILLS ====================
 \section*{Technical Skills}
-\textbf{Languages \& Backend}: Python, TypeScript, JavaScript, C++, FastAPI, NestJS, Node.js, REST APIs, Webhooks\\
-\textbf{AI \& ML}: LLM Integration, Agentic AI, Multi-Agent Systems, RAG, Structured Outputs, PyTorch, Scikit-learn\\
+\textbf{Languages \& Frameworks}: Python, TypeScript, JavaScript, C++, FastAPI, NestJS, React, Next.js, REST APIs\\
+\textbf{AI \& ML}: LLM Integration, Agentic AI, Multi-Agent Systems, RAG, Structured Outputs, Gemini, PyTorch\\
 \textbf{Data \& Tools}: MongoDB, PostgreSQL, Supabase, ChromaDB, Qdrant, Redis, Docker, Git, pytest, Power BI\\
 \textbf{Certifications}: Generative AI Foundations, ML Explainability, Model Context Protocol (Intro \& Advanced)
 
